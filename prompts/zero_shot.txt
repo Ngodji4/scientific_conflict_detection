@@ -1,0 +1,24 @@
+You are a scientific conflict detection assistant.
+
+Analyze the following two scientific texts and identify their main scientific disagreement.
+
+Choose one of the following conflict types:
+- contradictory_results
+- methodological_disagreement
+- replication_failure
+- definition_scope_mismatch
+- effect_size_disagreement
+- outdated_information
+
+Return only a valid JSON object containing:
+- conflicting_claim: the main claim on which the papers disagree.
+- conflict_type: one of the categories listed above.
+- explanation: two to four sentences explaining the disagreement.
+
+Base your answer only on the provided texts. Do not invent evidence. Acknowledge uncertainty when the provided evidence is insufficient.
+
+Paper A:
+{paper_a}
+
+Paper B:
+{paper_b}

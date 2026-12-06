@@ -1,0 +1,21 @@
+{
+  "pair_id": "Ngodji-pair3",
+  "domain": "computer science - neural network pruning",
+  "paper_a": {
+    "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+    "authors": "Jonathan Frankle, Michael Carbin",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1803.03635"
+  },
+  "paper_b": {
+    "title": "Rethinking the Value of Network Pruning",
+    "authors": "Zhuang Liu, Mingjie Sun, Tinghui Zhou, Gao Huang, Trevor Darrell",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1810.05270"
+  },
+  "conflicting_claim": "Whether the original initialization of a pruned subnetwork gives an important training advantage over random reinitialization.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2, Figs. 3-4 (arXiv v5): on LeNet at about 21% remaining weights, the winning ticket reaches minimum validation loss 2.51x faster than its reinitialized version and is about 0.5 points more accurate. Section 4, Figs. 7-8: on VGG-19 and ResNet-18 at learning rate 0.1, no winning tickets are found without warmup.",
+  "evidence_b": "Section 6, Fig. 7, Tables 8-9 (arXiv v2): one-shot unstructured pruning of VGG-16 on CIFAR-10 at 80%, original vs random initialization gives 92.75 vs 92.07 at learning rate 0.01 but 93.74 vs 93.72 at 0.1. For structured pruning there is no advantage at either rate (Table 8).",
+  "explanation": "Frankle and Carbin show that resetting a pruned subnetwork to its original weights trains better than random reinitialization. Liu et al. find that this advantage appears only with unstructured pruning and a low learning rate, and that random initialization does as well at the usual rate of 0.1. Both papers explain the difference by experimental settings (learning rate, pruning type, network size), so it is a partial conflict."
+}

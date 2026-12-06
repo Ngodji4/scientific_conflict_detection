@@ -1,0 +1,21 @@
+{
+  "pair_id": "Ngodji-pair1",
+  "domain": "computer science - recommender systems",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Replacing the dot product of matrix factorization with an MLP-learned similarity (MLP, NeuMF) improves item recommendation on MovieLens 1M and Pinterest.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 4.2, Figs. 4-5 (arXiv v2): NeuMF beats eALS and BPR on both datasets, with average relative gains of 4.5% and 4.9% in HR@10 / NDCG@10.",
+  "evidence_b": "Section 3.3, Fig. 2 and Section 3.4, Table 1 (arXiv v2): a tuned dot-product MF beats MLP and NeuMF on the same splits. MovieLens HR@10 0.7294 vs 0.7093 and NDCG@10 0.4523 vs 0.4349; Pinterest HR@10 0.8895 vs 0.8777 and NDCG@10 0.5794 vs 0.5576 (NeuMF numbers from Dacrema et al.). Section 3.4 also says the original NeuMF/MLP results were picked at the best test-set iteration.",
+  "explanation": "He et al. report that NeuMF clearly beats matrix factorization baselines. Rendle et al. reuse the same splits and protocol and show that a properly tuned dot-product MF beats the neural models, pointing to baseline tuning and test-set iteration selection. They also show that an MLP learns a dot product poorly (Section 4). They reuse NCF's published numbers rather than re-running NCF."
+}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "Ngodji-pair2",
+  "domain": "computer science - natural language processing and explainable AI",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1902.10186"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1908.04626"
+  },
+  "conflicting_claim": "Whether attention weights in BiLSTM text-classification models provide meaningful, faithful explanations of model predictions.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Section 4.1, Table 2 (arXiv v3): Kendall-tau between BiLSTM attention and gradient / leave-one-out importance is weak (about 0.4 on SST, 0.08-0.13 on 20News). Section 4.2.2, Figs. 7-8: very different adversarial attention distributions give nearly identical predictions.",
+  "evidence_b": "Section 2.1 (arXiv v2): the adversarial distributions are found per instance with attention detached from the model, and existence does not imply exclusivity. Sections 3.2-3.4 and 4, Table 3: uniform baseline, seed variance, a diagnostic MLP and a model-consistent adversary; adversarial weights guide the MLP worse than learned ones (SST F1 0.592 vs 0.824). Section 6: the answer depends on plausible vs faithful explanation.",
+  "explanation": "Both papers agree that attention correlates weakly with other importance measures and that adversarial distributions can be found. Jain and Wallace conclude that attention is not explanation. Wiegreffe and Pinter argue that this depends on the definition of explanation and that the adversary is too unconstrained. The disagreement is about definition and protocol, not raw numbers."
+}
