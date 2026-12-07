@@ -1,9 +1,13 @@
 import os
+from pathlib import Path
 from openai import OpenAI
 from dotenv import load_dotenv
 
-load_dotenv()
-
+#load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(
+    Path(__file__).resolve().parent / ".env",
+    override=True
+)
 
 class LLMClient:
 
@@ -12,10 +16,12 @@ class LLMClient:
 
         self.client = OpenAI(
             api_key=os.environ["LLM_API_KEY"],
-            base_url=os.environ["LLM_BASE_URL"]
+            base_url=os.environ["LLM_BASE_URL"],
+            timeout=120.0
         )
 
     def generate(self, prompt):
+
         response = self.client.chat.completions.create(
             model=self.model,
             messages=[

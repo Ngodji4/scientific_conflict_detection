@@ -1,0 +1,7 @@
+pair,strategy,gold_conflict_type,predicted_conflict_type,type_correct,claim_correct,explanation_quality_1_to_5,evaluation_notes
+1,zero_shot,replication_failure,effect_size_disagreement,False,True,4,Correct reversal and tuning explanation; wrong category; protocol details omitted.
+1,few_shot,replication_failure,effect_size_disagreement,False,True,4,Correct reversal and tuning explanation; wrong category; protocol details omitted.
+2,zero_shot,definition_scope_mismatch,methodological_disagreement,False,True,4,Recognizes definition of explanation but assigns methodological category.
+2,few_shot,definition_scope_mismatch,methodological_disagreement,False,True,3,Conflates correlation with model outputs and correlation with gradient-based feature importance.
+3,zero_shot,methodological_disagreement,effect_size_disagreement,False,True,3,Broadly identifies initialization comparison; conflates fine-tuning and reinitialization and omits learning rate.
+3,few_shot,methodological_disagreement,contradictory_results,False,False,2,Claim compares subnetwork with original network rather than original versus random initialization; omits learning rate and conflates fine-tuning with reinitialization.
